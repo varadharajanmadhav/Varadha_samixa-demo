@@ -38,6 +38,13 @@ test("token resets the password once", () => {
   assert.deepEqual(service.completeReset(token, "another99", 2), { ok: false, reason: "already_used" });
 });
 
+test("a new password containing a space is rejected on reset", () => {
+  const { email, service } = setup();
+  service.requestReset("ana@example.test", 0);
+  const token = tokenFrom(email.sent[0].body);
+  assert.deepEqual(service.completeReset(token, "abcd 1234", 1), { ok: false, reason: "contains_space" });
+});
+
 test("token expires after 60 minutes", () => {
   const { email, service } = setup();
   service.requestReset("ana@example.test", 0);
