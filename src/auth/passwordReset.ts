@@ -14,7 +14,7 @@ interface ResetToken {
 
 export type CompleteResetResult =
   | { ok: true }
-  | { ok: false; reason: "invalid_token" | "expired" | "already_used" | "too_short" | "needs_digit" | "needs_letter" };
+  | { ok: false; reason: "invalid_token" | "expired" | "already_used" | "too_short" | "needs_digit" | "needs_letter" | "contains_space" };
 
 export class PasswordResetService {
   private readonly tokens = new Map<string, ResetToken>();
